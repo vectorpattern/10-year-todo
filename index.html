@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7f2">
   <title>10年ToDo</title>
-  <link rel="stylesheet" href="styles.css?v=2026-10-31-tags-compact">
+  <link rel="stylesheet" href="styles.css?v=2026-11-28-tag-choices">
 </head>
 <body>
   <main class="app-shell">
@@ -33,7 +33,7 @@
       <form id="task-form" class="task-form task-form-bottom">
         <label class="sr-only" for="task-title">タスク名</label>
         <input id="task-title" type="text" maxlength="160" placeholder="今日やることを追加…" autocomplete="off" required>
-        <label class="sr-only" for="task-tags">タグ（、区切り）</label><input id="task-tags" type="text" placeholder="タグ：ChatGPT使用、家でやる、スマホでできる">
+        <label class="sr-only" for="task-tags">タグ（、区切り）</label><input id="task-tags" type="text" placeholder="その他のタグ（、区切り）">
         <div class="form-row">
           <label class="field-label" for="task-importance">重要度</label>
           <select id="task-importance" aria-label="重要度"></select>
@@ -106,6 +106,6 @@
     <p class="setup-hint">Firebase未設定の場合は、<code>firebase-config.js</code> にプロジェクト設定を入力してください。</p>
     <form method="dialog" class="dialog-done"><button class="secondary-button">閉じる</button></form>
   </dialog>
-  <script type="module" src="app.js?v=2026-10-31-tags-compact"></script>
+  <script type="module" src="app.js?v=2026-11-28-tag-choices"></script>
 </body>
 </html>
