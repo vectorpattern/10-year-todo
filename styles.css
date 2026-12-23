@@ -21,3 +21,16 @@
 .task-form{background:#e5efe8;border-color:#b9d0bf}.task-form>input{background:#fff;border:1px solid #c9d9cc;border-radius:7px;padding:8px 10px}.task-form>input::placeholder{color:#788676}#task-tags{font-size:11px;margin-top:6px}#edit-tags{font-size:12px}
 
 .tag-choices{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.tag-choices button{font:500 11px 'Noto Sans JP',sans-serif;border:1px solid #b9cdbd;background:#fff;color:#53664c;border-radius:14px;padding:6px 10px;cursor:pointer}.tag-choices button[aria-pressed="true"]{background:#47765c;border-color:#47765c;color:white}.tag-choices button:focus-visible{outline:2px solid #47765c;outline-offset:2px}
+
+.date-panel{flex-wrap:wrap}
+#timer{flex:0 0 100%;min-width:0;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--green);font-size:12px}
+.timer-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.timer-line+.timer-line{margin-top:7px}
+#remaining{font-size:23px;font-variant-numeric:tabular-nums;min-width:72px}
+#timer select{flex:1;min-width:0;max-width:100%;text-overflow:ellipsis}
+#timer input,#timer select,#timer button{background:#f2f6f0;border:1px solid #dce7dc;border-radius:9px;color:inherit;font:inherit;padding:6px;min-height:34px}
+#timer input{width:60px;background:white;font-size:16px}
+#timer button{cursor:pointer;padding-inline:9px;white-space:nowrap}
+#timer #timer-start{background:var(--green);color:white}
+#timer :disabled{opacity:.65;cursor:default}
+#timer-status:not(:empty){display:block;margin-top:6px;font-weight:600}
