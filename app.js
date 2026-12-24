@@ -78,6 +78,7 @@ function showTime(ms) {
   $('remaining').textContent = String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(seconds % 60).padStart(2,'0');
 }
 function stopTimer() {
+  clearAlert();
   clearInterval(timerInterval);
   deadline = pausedMs = 0;
   timerTask.disabled = timerMinutes.disabled = $('one-minute').disabled = false;
@@ -100,6 +101,15 @@ function tickTimer() {
   if (left > 0) return;
   stopTimer();
   timerStatus.textContent = '時間になりました';
+  playAlert();
+  alertRepeats = [800, 1600].map(delay => setTimeout(playAlert, delay));
+}
+let alertRepeats = [];
+function clearAlert() {
+  alertRepeats.forEach(clearTimeout);
+  alertRepeats = [];
+}
+function playAlert() {
   if (sound?.state === 'running') {
     const tone = sound.createOscillator(), volume = sound.createGain();
     tone.frequency.value = 880;
@@ -111,6 +121,7 @@ function tickTimer() {
   }
 }
 function runTimer(ms) {
+  clearAlert();
   try {
     sound ??= new (window.AudioContext || window.webkitAudioContext)();
     sound.resume().catch(()=>{});
