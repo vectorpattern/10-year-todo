@@ -22,15 +22,38 @@
 
 .tag-choices{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.tag-choices button{font:500 11px 'Noto Sans JP',sans-serif;border:1px solid #b9cdbd;background:#fff;color:#53664c;border-radius:14px;padding:6px 10px;cursor:pointer}.tag-choices button[aria-pressed="true"]{background:#47765c;border-color:#47765c;color:white}.tag-choices button:focus-visible{outline:2px solid #47765c;outline-offset:2px}
 
-.date-panel{flex-wrap:wrap}
-#timer{flex:0 0 100%;min-width:0;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--green);font-size:12px}
-.timer-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.timer-line+.timer-line{margin-top:7px}
-#remaining{font-size:23px;font-variant-numeric:tabular-nums;min-width:72px}
-#timer select{flex:1;min-width:0;max-width:100%;text-overflow:ellipsis}
-#timer input,#timer select,#timer button{background:#f2f6f0;border:1px solid #dce7dc;border-radius:9px;color:inherit;font:inherit;padding:6px;min-height:34px}
-#timer input{width:60px;background:white;font-size:16px}
-#timer button{cursor:pointer;padding-inline:9px;white-space:nowrap}
-#timer #timer-start{background:var(--green);color:white}
+
+.date-panel{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"clock remaining date" "pin controls date" "status status date";
+  padding:14px 20px;column-gap:16px;align-items:center;
+}
+.clock-container{grid-area:clock;line-height:1.25}
+.date-panel .date-heading{grid-area:pin;margin:0}
+.date-stamp{grid-area:date}
+#timer{display:contents;color:var(--green);font-size:12px}
+#remaining{grid-area:remaining;display:flex;align-items:center;gap:8px;font:600 30px/1.25 'Noto Sans JP',sans-serif;font-variant-numeric:tabular-nums}
+#remaining::before{content:"残り";font-size:11px;font-weight:500}
+.timer-line{grid-area:controls;display:flex;align-items:center;gap:5px;min-width:0}
+#timer select{flex:1;min-width:0;text-overflow:ellipsis}
+#timer label{white-space:nowrap}
+#timer input,#timer select,#timer button{box-sizing:border-box;background:#f2f6f0;border:1px solid #dce7dc;border-radius:9px;color:inherit;font:inherit;padding:4px;min-height:34px}
+#timer input{width:48px;background:white;text-align:center;appearance:textfield}
+#timer input::-webkit-inner-spin-button{appearance:none}
+#timer button{cursor:pointer;min-width:34px;white-space:nowrap}
+#timer #timer-start{background:var(--green);color:white;padding-inline:9px}
+#timer #timer-reset{font-size:18px;line-height:1}
 #timer :disabled{opacity:.65;cursor:default}
-#timer-status:not(:empty){display:block;margin-top:6px;font-weight:600}
+#timer-status{grid-area:status;font-weight:600}
+#timer-status:not(:empty){padding-top:4px}
+@media(max-width:640px){
+  .date-panel{padding:10px 12px;column-gap:6px;grid-template-areas:"clock remaining date" "controls controls controls" "pin status status"}
+  .date-panel .live-clock{font-size:clamp(22px,7.4vw,34px)}
+  #remaining{font-size:clamp(16px,5.3vw,25px);gap:4px;flex-direction:column;align-items:flex-start}
+  #remaining::before{font-size:9px;line-height:1}
+  .date-panel .date-stamp{width:42px;height:48px;border-radius:10px}
+  .date-stamp strong{font-size:19px;margin:1px}
+  .timer-line{margin:7px 0 5px;gap:4px}
+  #timer input{font-size:16px}
+  #timer-status{text-align:right;font-size:11px}
+}
