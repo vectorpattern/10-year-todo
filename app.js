@@ -62,7 +62,7 @@ function formatCompletionTime(value){if(!value)return '';const date=new Date(val
 function completionMarkup(task){if(!task.done)return '';const time=task.doneAt?formatCompletionTime(task.doneAt):'時刻記録なし';return `<span class="completion-time">✓ ${time} 達成</span>`;}
 const timerTask = $('timer-task'), timerMinutes = $('timer-minutes');
 const timerStart = $('timer-start'), timerStatus = $('timer-status');
-let deadline = 0, pausedMs = 0, timerInterval, sound;
+let deadline = 0, pausedMs = null, overtime = false, timerInterval, sound;
 
 function updateTimerTasks(tasks) {
   const selected = timerTask.value;
@@ -70,17 +70,21 @@ function updateTimerTasks(tasks) {
   timerTask.replaceChildren(new Option('時間を指定', ''), ...options);
   if (options.some(option => option.value === selected)) {
     timerTask.value = selected;
-    if (!deadline && !pausedMs) loadTaskMinutes();
+    if (!deadline && pausedMs === null) loadTaskMinutes();
   }
 }
 function showTime(ms) {
-  const seconds = Math.ceil(ms / 1000);
-  $('remaining').textContent = String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(seconds % 60).padStart(2,'0');
+  const seconds = Math.abs(Math.ceil(ms / 1000));
+  $('remaining').textContent = (overtime ? '+' : '') + String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(seconds % 60).padStart(2,'0');
 }
 function stopTimer() {
   clearAlert();
   clearInterval(timerInterval);
-  deadline = pausedMs = 0;
+  deadline = 0;
+  pausedMs = null;
+  overtime = false;
+  $('remaining').classList.remove('overtime');
+  $('remaining').setAttribute('aria-label','残り時間');
   timerTask.disabled = timerMinutes.disabled = $('one-minute').disabled = false;
   timerStart.textContent = '開始';
   timerStatus.textContent = '';
@@ -95,11 +99,16 @@ function loadTaskMinutes() {
   previewTimer();
 }
 function tickTimer() {
+  updateTimer(Date.now());
+}
+function updateTimer(now) {
   if (!deadline) return;
-  const left = deadline - Date.now();
-  showTime(Math.max(0,left));
-  if (left > 0) return;
-  stopTimer();
+  const left = deadline - now;
+  if (left > 0 || overtime) return showTime(left);
+  overtime = true;
+  $('remaining').classList.add('overtime');
+  $('remaining').setAttribute('aria-label','超過時間');
+  showTime(left);
   timerStatus.textContent = '時間になりました';
   playAlert();
   alertRepeats = [800, 1600].map(delay => setTimeout(playAlert, delay));
@@ -127,7 +136,7 @@ function runTimer(ms) {
     sound.resume().catch(()=>{});
   } catch {}
   deadline = Date.now() + ms;
-  pausedMs = 0;
+  pausedMs = null;
   timerTask.disabled = timerMinutes.disabled = $('one-minute').disabled = true;
   timerStart.textContent = '一時停止';
   timerStatus.textContent = '';
@@ -138,9 +147,10 @@ timerTask.addEventListener('change', loadTaskMinutes);
 timerMinutes.addEventListener('input', () => { timerTask.value = ''; previewTimer(); });
 $('timer').addEventListener('submit', event => {
   event.preventDefault();
-  if (!deadline) return runTimer(pausedMs || timerMinutes.valueAsNumber * 60000);
-  if (deadline <= Date.now()) return tickTimer();
-  pausedMs = deadline - Date.now();
+  if (!deadline) return runTimer(pausedMs ?? timerMinutes.valueAsNumber * 60000);
+  const now = Date.now();
+  updateTimer(now);
+  pausedMs = deadline - now;
   deadline = 0;
   clearInterval(timerInterval);
   showTime(pausedMs);
